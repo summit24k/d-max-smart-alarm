@@ -1,0 +1,13 @@
+{
+  "name": "Isuzu D-Max SmartAlarm",
+  "short_name": "SmartAlarm",
+  "description": "ระบบควบคุมรถยนต์และกันขโมย D-Max ผ่าน Bluetooth Low Energy",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090b0e",
+  "theme_color": "#090b0e",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090b0e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>D-MAX Smart Alarm | BLE Cockpit</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root{color-scheme:dark}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    body{margin:0;font-family:Prompt,Inter,sans-serif;color:#f1f5f9;background:#090b0e;background-image:radial-gradient(circle at 50% -10%,rgba(0,210,255,.11),transparent 38%),linear-gradient(rgba(31,38,48,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(31,38,48,.12) 1px,transparent 1px);background-size:auto,40px 40px,40px 40px}
+    .glass{background:linear-gradient(145deg,rgba(23,28,36,.94),rgba(18,22,28,.98));border:1px solid rgba(51,65,85,.55);backdrop-filter:blur(16px)}
+    button,input{font:inherit}button{cursor:pointer;color:inherit}
+    .hidden{display:none!important}.block{display:block}.fixed{position:fixed}.sticky{position:sticky}.relative{position:relative}.absolute{position:absolute}
+    .inset-0{inset:0}.inset-y-0{top:0;bottom:0}.inset-x-0{left:0;right:0}.left-0{left:0}.left-1\/2{left:50%}.right-0{right:0}.top-0{top:0}.top-20{top:5rem}.bottom-0{bottom:0}
+    .z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-\[49\]{z-index:49}.z-\[80\]{z-index:80}.z-\[70\]{z-index:70}
+    .mx-auto{margin-left:auto;margin-right:auto}.ml-3{margin-left:.75rem}.mr-auto{margin-right:auto}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mb-2{margin-bottom:.5rem}
+    .h-9{height:2.25rem}.h-72{height:18rem}.h-96{height:24rem}.w-9{width:2.25rem}.w-52{width:13rem}.w-80{width:20rem}.w-96{width:24rem}.w-\[90\%\]{width:90%}.w-full{width:100%}.max-w-sm{max-width:24rem}.max-w-5xl{max-width:64rem}.max-w-\[85vw\]{max-width:85vw}.min-h-screen{min-height:100vh}
+    .-translate-x-full{transform:translateX(-100%)}.-translate-x-1\/2{transform:translateX(-50%)}.-top-28{top:-7rem}.top-8{top:2rem}
+    .flex{display:flex}.grid{display:grid}.flex-col{flex-direction:column}.flex-1{flex:1}.flex-\[2\]{flex:2}.shrink-0{flex-shrink:0}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .items-center{align-items:center}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.place-items-center{place-items:center}
+    .gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.space-y-2>*+*{margin-top:.5rem}.space-y-4>*+*{margin-top:1rem}.space-y-5>*+*{margin-top:1.25rem}
+    .p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}
+    .py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-28{padding-bottom:7rem}.pb-4{padding-bottom:1rem}
+    .text-left{text-align:left}.text-center{text-align:center}.font-sans{font-family:inherit}.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-bold{font-weight:700}.uppercase{text-transform:uppercase}.tracking-wide{letter-spacing:.025em}.tracking-widest{letter-spacing:.1em}.leading-relaxed{line-height:1.625}
+    .text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-xs{font-size:.75rem}.text-sm{font-size:.875rem}.text-lg{font-size:1.125rem}.text-xl{font-size:1.25rem}.text-2xl{font-size:1.5rem}
+    .text-white{color:#fff}.text-slate-300{color:#cbd5e1}.text-slate-400{color:#94a3b8}.text-cyan{color:#00d2ff}.text-safe{color:#10b981}.text-warn{color:#f59e0b}.text-red-300{color:#fca5a5}.text-red-400{color:#f87171}.text-emerald-300{color:#6ee7b7}.text-\[\#090b0e\]{color:#090b0e}
+    .bg-cyan{background:#00d2ff}.bg-cyan\/10{background:rgba(0,210,255,.1)}.bg-slate-800{background:#1e293b}.bg-slate-800\/80{background:rgba(30,41,59,.8)}.bg-slate-500{background:#64748b}.bg-safe{background:#10b981}.bg-alarm{background:#ef4444}.bg-alarm\/20{background:rgba(239,68,68,.2)}.bg-safe\/15{background:rgba(16,185,129,.15)}.bg-black\/70{background:rgba(0,0,0,.7)}.bg-black\/75{background:rgba(0,0,0,.75)}
+    .border{border-width:1px;border-style:solid}.border-x-0{border-left:0;border-right:0}.border-t-0{border-top:0}.border-b-0{border-bottom:0}.border-slate-700{border-color:#334155}.border-slate-800{border-color:#1e293b}.border-cyan\/30{border-color:rgba(0,210,255,.3)}.border-cyan\/40{border-color:rgba(0,210,255,.4)}.border-cyan\/25{border-color:rgba(0,210,255,.25)}.border-safe\/40{border-color:rgba(16,185,129,.4)}.border-alarm\/60{border-color:rgba(239,68,68,.6)}.border-red-500\/50{border-color:rgba(239,68,68,.5)}.border-emerald-500\/50{border-color:rgba(16,185,129,.5)}
+    .rounded-full{border-radius:9999px}.rounded-xl{border-radius:.75rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}
+    .overflow-hidden{overflow:hidden}.shadow-xl{box-shadow:0 20px 25px -5px rgba(0,0,0,.25)}.drop-shadow-2xl{filter:drop-shadow(0 25px 25px rgba(0,0,0,.55))}.blur-3xl{filter:blur(64px)}
+    .pointer-events-none{pointer-events:none}.opacity-0{opacity:0}.opacity-70{opacity:.7}.transition-opacity{transition:opacity .3s}.transition-transform{transition:transform .3s}
+    .accent-cyan{accent-color:#00d2ff}
+    .truck-ring{animation:pulse 2.5s ease-in-out infinite}
+    @keyframes pulse{50%{transform:scale(1.04);opacity:.55}}
+    @keyframes alarm{50%{box-shadow:0 0 70px rgba(239,68,68,.55);border-color:#ef4444}}
+    .alarm-card{animation:alarm .6s infinite}
+    input[type=range]{accent-color:#00d2ff;width:100%}
+    .toast{animation:toast .25s ease-out}
+    @keyframes toast{from{transform:translateY(-10px);opacity:0}to{transform:translateY(0);opacity:1}}
+  </style>
+</head>
+<body class="min-h-screen">
+  <div id="toasts" class="fixed z-[80] top-20 left-1/2 -translate-x-1/2 w-[90%] max-w-sm space-y-2"></div>
+
+  <header class="sticky top-0 z-40 glass border-x-0 border-t-0 px-4 py-3">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+      <button id="menuBtn" aria-label="เปิดเมนู" class="rounded-xl bg-slate-800/80 border border-slate-700 p-2.5">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      </button>
+      <div class="mr-auto ml-3">
+        <h1 class="text-sm sm:text-base font-bold tracking-wide flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-cyan shadow-[0_0_8px_#00d2ff]"></span>D-MAX SMART ALARM</h1>
+        <p class="text-[10px] text-slate-400">BLE Control System</p>
+      </div>
+      <button id="bleBtn" class="flex items-center gap-2 rounded-full border border-slate-700 bg-slate-800/80 px-3 py-2 text-xs text-slate-300">
+        <span id="bleDot" class="w-2 h-2 rounded-full bg-slate-500"></span><span id="bleText">เชื่อมต่อ BLE</span>
+      </button>
+    </div>
+  </header>
+
+  <aside id="drawer" class="fixed z-50 inset-y-0 left-0 w-80 max-w-[85vw] -translate-x-full transition-transform duration-300 bg-[#12161c] border-r border-slate-800 flex flex-col">
+    <div class="p-5 border-b border-slate-800 flex justify-between">
+      <div><p class="text-xs text-cyan font-semibold">ISUZU D-MAX</p><h2 class="font-bold mt-1">เมนูควบคุมระบบ</h2></div>
+      <button id="closeMenu" class="h-9 w-9 grid place-items-center rounded-xl bg-slate-800">×</button>
+    </div>
+    <nav class="p-4 space-y-2">
+      <button class="navBtn w-full rounded-2xl px-4 py-3 text-left bg-cyan/10 border border-cyan/30 text-cyan" data-page="dashboard">หน้าแรก • สถานะรถ</button>
+      <button class="navBtn w-full rounded-2xl px-4 py-3 text-left text-slate-300" data-page="settings">ตั้งค่าระบบ</button>
+      <button id="drawerBle" class="w-full rounded-2xl border border-cyan/30 bg-cyan/10 py-3 text-sm text-cyan">เชื่อมต่อ / ตัดการเชื่อมต่อ BLE</button>
+    </nav>
+  </aside>
+  <div id="backdrop" class="fixed z-[49] inset-0 bg-black/70 opacity-0 pointer-events-none transition-opacity"></div>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 pb-28">
+    <section id="dashboardPage" class="space-y-5">
+      <div id="heroCard" class="glass rounded-3xl p-5 sm:p-7 relative overflow-hidden min-h-[390px]">
+        <div id="heroAura" class="absolute -top-28 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-cyan/10 blur-3xl"></div>
+        <div class="relative z-10 flex justify-between gap-3">
+          <div><p class="text-[11px] text-slate-400 uppercase tracking-widest">สถานะรถยนต์เรียลไทม์</p><h2 id="heroTitle" class="text-xl sm:text-2xl font-bold mt-1">ระบบปกติ (ปลดล็อก)</h2></div>
+          <span id="alarmBadge" class="hidden h-fit rounded-full border border-alarm/60 bg-alarm/20 px-3 py-1.5 text-xs font-bold text-red-300">กันขโมยทำงาน!</span>
+        </div>
+        <div class="relative z-10 mt-3 flex justify-center">
+          <div id="truckRing" class="truck-ring absolute top-8 h-64 w-64 sm:h-72 sm:w-72 rounded-full border border-cyan/25"></div>
+          <svg viewBox="0 0 260 360" class="h-72 w-52 drop-shadow-2xl" aria-label="Isuzu D-Max status">
+            <ellipse cx="130" cy="185" rx="68" ry="158" fill="#000" opacity=".45"/>
+            <rect x="64" y="64" width="12" height="44" rx="4" fill="#0c0e12"/><rect x="184" y="64" width="12" height="44" rx="4" fill="#0c0e12"/>
+            <rect x="64" y="246" width="12" height="44" rx="4" fill="#0c0e12"/><rect x="184" y="246" width="12" height="44" rx="4" fill="#0c0e12"/>
+            <path d="M88 30C110 22 150 22 172 30C184 36 188 52 188 76V318C188 328 180 336 170 336H90C80 336 72 328 72 318V76C72 52 76 36 88 30Z" fill="#19202b" stroke="#334155" stroke-width="2"/>
+            <rect id="engineGlow" x="86" y="42" width="88" height="62" rx="14" fill="#10b981" opacity="0"/>
+            <path id="headLeft" d="M76 44C82 34 96 31 102 33L96 45Z" fill="#00d2ff" opacity=".4"/>
+            <path id="headRight" d="M184 44C178 34 164 31 158 33L164 45Z" fill="#00d2ff" opacity=".4"/>
+            <path d="M84 106C100 100 160 100 176 106L170 144C150 139 110 139 90 144Z" fill="#182433" stroke="#3b4758"/>
+            <rect x="88" y="146" width="84" height="78" rx="10" fill="#1d2532" stroke="#334155"/>
+            <rect x="80" y="236" width="100" height="92" rx="8" fill="#11161d" stroke="#2d3748"/>
+            <path id="doorLeft" d="M70 116H60L54 198L70 202Z" fill="#f59e0b" opacity="0"/>
+            <path id="doorRight" d="M190 116H200L206 198L190 202Z" fill="#f59e0b" opacity="0"/>
+            <g transform="translate(114,168)">
+              <rect x="0" y="14" width="32" height="24" rx="6" fill="#090b0e" stroke="#00d2ff" stroke-width="2"/>
+              <path id="lockShackle" d="M8 14V9A8 8 0 0 1 24 9V14" fill="none" stroke="#00d2ff" stroke-width="2.5"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="glass rounded-2xl p-4"><p class="text-xs text-slate-400">สถานะล็อก</p><p id="lockValue" class="mt-5 text-lg font-bold">ปลดล็อก</p><p id="lockSub" class="mt-1 text-[11px] text-slate-400">พร้อมใช้งาน</p></div>
+        <div class="glass rounded-2xl p-4"><p class="text-xs text-slate-400">ประตูรถ</p><p id="doorValue" class="mt-5 text-lg font-bold">ปิดสนิท</p><p id="doorSub" class="mt-1 text-[11px] text-slate-400">ปลอดภัย</p></div>
+        <div class="glass rounded-2xl p-4"><p class="text-xs text-slate-400">เครื่องยนต์</p><p id="engineValue" class="mt-5 text-lg font-bold">ดับเครื่อง</p><p id="engineSub" class="mt-1 text-[11px] text-slate-400">ACC OFF</p></div>
+        <div class="glass rounded-2xl p-4">
+          <div class="flex justify-between"><p class="text-xs text-slate-400">โหมดเสียงล็อก</p><input id="silentToggle" type="checkbox" class="accent-cyan"></div>
+          <p id="silentValue" class="mt-5 text-lg font-bold">ปกติ</p><p id="silentSub" class="mt-1 text-[11px] text-slate-400">มีเสียงบี๊บเตือน</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="settingsPage" class="hidden space-y-5">
+      <div class="flex items-center justify-between">
+        <div><h2 class="text-xl font-bold">ตั้งค่าระบบ</h2><p class="text-xs text-slate-400 mt-1">ตั้งค่าและบันทึกลง ESP32-C3 ผ่าน BLE</p></div>
+        <button class="navBtn rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-xs" data-page="dashboard">← กลับหน้าแรก</button>
+      </div>
+      <div class="glass rounded-3xl p-5 space-y-5">
+        <div class="border-b border-slate-800 pb-4"><h3 class="font-bold">ระบบ BLE & พลังงาน</h3><p class="text-xs text-slate-400">การเชื่อมต่อและโหมดประหยัดไฟ</p></div>
+        <div id="bleSettings" class="space-y-4"></div>
+      </div>
+      <div class="glass rounded-3xl p-5 space-y-5">
+        <div class="border-b border-slate-800 pb-4"><h3 class="font-bold">สวิตช์โหมดหลัก</h3><p class="text-xs text-slate-400">เสียงเตือนและไฟเลี้ยว</p></div>
+        <div id="modeSettings" class="space-y-4"></div>
+      </div>
+      <div class="glass rounded-3xl p-5 space-y-5">
+        <div class="border-b border-slate-800 pb-4"><h3 class="font-bold">เวลาและจังหวะการทำงาน</h3><p class="text-xs text-slate-400">หน่วยวินาทีและมิลลิวินาที</p></div>
+        <div id="timingSettings" class="grid sm:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="stickyBar" class="hidden fixed z-30 bottom-0 inset-x-0 glass border-x-0 border-b-0 px-4 py-3">
+    <div class="max-w-5xl mx-auto flex gap-3">
+      <button id="resetBtn" class="flex-1 rounded-2xl border border-slate-700 bg-slate-800 px-5 py-3 text-sm">คืนค่าเริ่มต้น</button>
+      <button id="saveBtn" class="flex-[2] rounded-2xl bg-cyan px-5 py-3 text-sm font-bold text-[#090b0e]">บันทึกการตั้งค่า</button>
+    </div>
+  </div>
+
+  <div id="resetModal" class="fixed z-[70] inset-0 hidden items-center justify-center bg-black/75 p-4">
+    <div class="glass max-w-sm w-full rounded-3xl p-6">
+      <h3 class="text-lg font-bold">ยืนยันการรีเซ็ตค่าเริ่มต้น?</h3>
+      <p class="mt-2 text-xs leading-relaxed text-slate-400">ค่าทั้งหมดจะถูกส่งไปยัง ESP32-C3 และบันทึกลง NVS Flash</p>
+      <div class="mt-6 flex gap-3"><button id="cancelReset" class="flex-1 rounded-xl bg-slate-800 py-2.5">ยกเลิก</button><button id="confirmReset" class="flex-1 rounded-xl bg-alarm py-2.5 font-bold">ยืนยันรีเซ็ต</button></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
